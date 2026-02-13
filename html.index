@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Susan 💛</title>
+<style>
+/* --- General Styles --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background: linear-gradient(135deg, #ffd1dc, #ffe4e1, #ffe0f0);
+  color: #333;
+}
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  transition: all 0.8s ease;
+}
+h1, h2, p {
+  margin: 10px 0;
+}
+button {
+  cursor: pointer;
+}
+
+/* --- Buttons --- */
+.button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #ffb6c1;
+  border: none;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.button:hover { transform: scale(1.1); background: #ff90b0; }
+
+/* --- Floating hearts --- */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-600px); opacity:0; }
+}
+
+/* --- Fade-in --- */
+.fadeIn { animation: fadeIn 1s ease forwards; opacity:0; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+/* --- Memory cards --- */
+.memory-card {
+  background: #ffd9e3;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+  max-width: 600px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+.memory-card.show { opacity:1; transform: translateY(0); }
+
+/* --- Puzzle cards --- */
+.puzzle-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+.puzzle-card {
+  background: #ffe0f0;
+  width: 100px;
+  height: 100px;
+  margin: 10px;
+  border-radius: 15px;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+.puzzle-card:hover { transform: scale(1.1); }
+
+/* --- Quotes --- */
+.quote {
+  font-size: 22px;
+  margin: 20px 0;
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2f2036e0fc.mp3?filename=relaxing-acoustic-guitar-110805.mp3" autoplay loop></audio>
+
+<!-- Sections -->
+<section id="forgiveness">
+  <h1 class="fadeIn">Can you please forgive me, Susan? 💛</h1>
+  <button class="button" onclick="nextSection('slightApology')">Sure 💕</button>
+  <button class="button" onclick="nextSection('slightApology')">I will 😌</button>
+</section>
+
+<section id="slightApology" style="display:none;">
+  <p class="fadeIn" style="font-size:20px; max-width:600px;">
+    Thank you, Susan 💛… I know I hurt you, and it breaks my heart. I want you to know that I’m truly sorry and I’ll always try to be better for us 💕.
+  </p>
+  <button class="button" onclick="nextSection('readyScreen')">Next 💕</button>
+</section>
+
+<section id="readyScreen" style="display:none;">
+  <h1 class="fadeIn">Are you ready for the next part? 💕</h1>
+  <button class="button" onclick="nextSection('loveLetter')">Yes 💛</button>
+  <button class="button" onclick="nextSection('loveLetter')">I will 😌</button>
+</section>
+
+<section id="loveLetter" style="display:none;">
+  <h1 class="fadeIn">Welcome to our little world of love 💕</h1>
+  <p class="fadeIn" style="max-width:600px; margin-top:20px;">
+  My dearest Susan 💛,<br><br>
+  There are so many things I wish I could tell you every single day, and yet words often feel too small to hold the depth of my feelings. I want you to know how much you mean to me, how much I love you, and how grateful I am for every little moment we share 💕.<br><br>
+  I miss the warmth of your touch, your sweet words, and the way you make even the simplest days feel magical. Every smile you give me, every laugh we share, is a treasure I carry in my heart 🌸.<br><br>
+  I know I’ve made mistakes, and I’m truly sorry. Please forgive me for the times I hurt you. I promise to always cherish you, care for you, and love you with all that I am 😌.<br><br>
+  You are my joy, my comfort, my safe place, and my everything. No matter what happens, my heart will always belong to you 💕.
+  </p>
+  <button class="button" onclick="nextSection('appreciationTease')">Next 💖</button>
+</section>
+
+<section id="appreciationTease" style="display:none;">
+  <h1 class="fadeIn">Don’t worry… the next part is worth it 💕</h1>
+  <button class="button" onclick="nextSection('appreciationFull')">Alright, cool 😎</button>
+</section>
+
+<section id="appreciationFull" style="display:none;">
+  <p class="fadeIn" style="max-width:600px;">
+    You make my days brighter just by being you, and I feel so lucky to have someone who puts so much love into our moments together 🌸. Every effort, every smile, every little thing you do—I see it, I feel it, and I appreciate it from the bottom of my heart 😌.<br><br>
+    I notice all the little things you do, and they make me love you even more 💕
+  </p>
+  <button class="button" onclick="nextSection('memoryLane')">Our Memories 💛</button>
+</section>
+
+<section id="memoryLane" style="display:none;">
+  <h1 class="fadeIn">Memory Lane 💕</h1>
+
+  <div class="memory-card show">
+    <strong>June 6, 6:15 PM – Tribhuvan Domestic Airport & Flight ✈️</strong>
+    <p>The first time I saw your face on the flight, we talked and laughed—it felt so special. Then, 10–14 days later, when I came back to KTM, we finally met at Fresh Farm 💛. I still remember how magical and exciting that moment was, and how my heart felt so happy just being with you.</p>
+  </div>
+
+  <button class="button" onclick="nextSection('puzzle')">Play a little game 💖</button>
+</section>
+
+<section id="puzzle" style="display:none;">
+  <h1 class="fadeIn">Memory Match Game 💕</h1>
+  <p class="fadeIn">Match the hearts to reveal our special moments!</p>
+  <div class="puzzle-container">
+    <div class="puzzle-card" onclick="matchCard(this)">💛</div>
+    <div class="puzzle-card" onclick="matchCard(this)">💛</div>
+    <div class="puzzle-card" onclick="matchCard(this)">🌸</div>
+    <div class="puzzle-card" onclick="matchCard(this)">🌸</div>
+    <div class="puzzle-card" onclick="matchCard(this)">💖</div>
+    <div class="puzzle-card" onclick="matchCard(this)">💖</div>
+  </div>
+  <button class="button" onclick="nextSection('quotes')">See final messages 💌</button>
+</section>
+
+<section id="quotes" style="display:none;">
+  <h1 class="fadeIn">For You 💛</h1>
+  <p class="quote" style="animation-delay:0.5s;">Every little moment with you is my favorite memory 🌸.</p>
+  <p class="quote" style="animation-delay:2s;">You are my today, my tomorrow, and all the days after that 💕.</p>
+  <p class="quote" style="animation-delay:3.5s;">Thank you for being you 😌💛</p>
+</section>
+
+<script>
+// --- Section navigation ---
+function nextSection(sectionId) {
+  const sections = document.querySelectorAll('section');
+  sections.forEach(s => s.style.display = 'none');
+  document.getElementById(sectionId).style.display = 'flex';
+}
+
+// --- Puzzle Matching ---
+function matchCard(card) {
+  card.style.visibility = 'hidden';
+}
+
+// --- Floating hearts ---
+function createHearts() {
+  for(let i=0;i<20;i++){
+    let heart = document.createElement('div');
+    heart.className='heart';
+    heart.innerText='💖';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.animationDuration=3+Math.random()*2+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+}
+setInterval(createHearts,1000);
+</script>
+</body>
+</html>
